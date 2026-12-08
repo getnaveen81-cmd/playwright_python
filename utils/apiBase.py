@@ -6,20 +6,18 @@ order_payload = {"orders": [{"country": "India", "productOrderedId": "6960eae1c9
 
 class APIUtils:
 
-    def getToken(self,playwright:Playwright,user_credentials):
-        user_email = user_credentials["userEmail"]
-        user_password = user_credentials["userPassword"]
+    def getToken(self,playwright:Playwright):
         api_request_context=playwright.request.new_context(base_url="https://rahulshettyacademy.com")
         response = api_request_context.post("/api/ecom/auth/login",
-                                            data={"userEmail": user_email, "userPassword": user_password})
+                                            data={"userEmail": "user321@gmail.com", "userPassword": "User@321"})
         assert response.ok
         responseBody = response.json()
         print(responseBody)
         token = responseBody["token"]
         return token
 
-    def createOrder(self, playwright:Playwright,user_credentials):
-        token = self.getToken(playwright,user_credentials)
+    def createOrder(self, playwright:Playwright):
+        token = self.getToken(playwright)
         api_request_context = playwright.request.new_context(base_url="https://rahulshettyacademy.com")
         response = api_request_context.post("/api/ecom/order/create-order",
                                  data= order_payload,

@@ -1,3 +1,4 @@
+import pytest
 from playwright.sync_api import Page, expect
 
 fakePayloadOrderResponse = {"data":[],"message":"No Orders"}
@@ -8,7 +9,7 @@ def intercept_response(route):
     route.fulfill(
         json= fakePayloadOrderResponse
     )
-
+@pytest.mark.smoke
 def test_network_1(page:Page):
     page.goto("https://rahulshettyacademy.com/client/")
     page.route("https://rahulshettyacademy.com/api/ecom/order/get-orders-for-customer/*", intercept_response)
